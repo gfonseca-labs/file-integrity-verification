@@ -1,8 +1,8 @@
-# Witness
+# File Integrity Verification
 
 Has this file changed since its contents were signed?
 
-Witness is a local command-line tool that hashes a file with SHA-256 and signs
+This local command-line tool hashes a file with SHA-256 and signs
 a detached integrity record with Ed25519. Later, it checks the record against
 a public key and compares the file's current bytes with the signed digest.
 
@@ -10,7 +10,7 @@ With an independently trusted public key, the unchanged file verifies. Changing
 even one byte makes verification fail. Renaming unchanged contents still verifies:
 the record signs content, not a filename.
 
-Witness does not establish the signer's identity, authorship, creation time,
+The tool does not establish the signer's identity, authorship, creation time,
 truthfulness or the safety of a file. You must authenticate the public key
 through a trusted channel.
 
@@ -20,8 +20,8 @@ Python 3.11 or newer on macOS. The tested CI versions are 3.11 and 3.13;
 Linux and Windows support has not been established.
 
 ```sh
-git clone https://github.com/gfonseca-labs/witness.git
-cd witness
+git clone https://github.com/gfonseca-labs/file-integrity-verification.git
+cd file-integrity-verification
 git checkout v0.1.1
 python3 -m venv .venv
 . .venv/bin/activate
@@ -29,7 +29,7 @@ python -m pip install .
 blackwood-witness --help
 ```
 
-The [v0.1.1 release](https://github.com/gfonseca-labs/witness/releases/tag/v0.1.1)
+The [v0.1.1 release](https://github.com/gfonseca-labs/file-integrity-verification/releases/tag/v0.1.1)
 also provides a wheel, source distribution and checksums. See
 [release installation and validation](docs/VALIDATION.md).
 Runtime dependencies are resolved during installation, not locked.
@@ -88,7 +88,7 @@ operational errors or cancellation, and **2** for invalid command-line arguments
 - Authenticate the public key or its fingerprint independently. An attacker
   supplying both a record and a key can produce a valid check under their own key.
 - Keep real private keys and passwords outside Git and back them up securely.
-  Witness has no password recovery, key revocation or trusted timestamp service.
+  The tool has no password recovery, key revocation or trusted timestamp service.
 - CLI-created private keys are encrypted PKCS#8 PEM with permissions `0600`.
   Public keys are SubjectPublicKeyInfo PEM. Fingerprints are SHA-256 of
   SubjectPublicKeyInfo DER, prefixed `sha256:`.
